@@ -1,0 +1,10 @@
+import { useLayoutEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+gsap.registerPlugin(ScrollTrigger);
+import { ArrowUpRight } from 'lucide-react';
+export function About(){const root=useRef<HTMLDivElement>(null);useLayoutEffect(()=>{if(!root.current||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const ctx=gsap.context(()=>{
+ gsap.from('.about-hero > div > *',{y:18,opacity:0,stagger:.1,duration:.72,ease:'power3.out'});
+ gsap.utils.toArray<HTMLElement>('.about-statement p,.about-columns h2,.about-columns p,.about-image p,.about-end h2').forEach(el=>gsap.fromTo(el,{y:16,opacity:0},{y:0,opacity:1,duration:.68,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}}));
+ },root);return()=>ctx.revert();},[]);return <div className="about-page" ref={root}><section className="about-hero"><img src="/images/About_BrandManifesto.webp" alt="OFFCUT editorial campaign with three models"/><div><span className="eyebrow">A NOTE ON INTENTION — OFFCUT 026</span><h1>Not made<br/>to <em>fit in.</em></h1></div></section><section className="about-statement"><span className="eyebrow">THE MANIFESTO</span><p>We believe the strongest pieces don't ask for attention. They <em>hold it.</em></p></section><section className="about-columns"><div><span className="eyebrow">01 — THE CUT</span><h2>Shape is<br/><em>everything.</em></h2></div><p>We start with proportion. A shoulder that sits differently. A line that refuses to behave. A familiar garment with just enough tension to become something else. OFFCUT is an independent clothing project built around the idea that the details you notice later are the ones that matter.</p></section><section className="about-image"><img src="/images/OFFCUTpoitnofview.webp" alt="OFFCUT studio campaign portrait"/><p>BUILT FROM CONTRAST.<br/><em>CUT WITH INTENT.</em></p></section><section className="about-end"><h2>Wear your<br/><em>own direction.</em></h2><Link className="button dark" to="/shop">EXPLORE THE COLLECTION <ArrowUpRight size={16}/></Link></section></div>}
