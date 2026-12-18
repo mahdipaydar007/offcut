@@ -3,18 +3,22 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { ArrowUpRight, Search, ShoppingBag, X, Menu, Heart } from 'lucide-react';
 import { gsap } from 'gsap';
 import { useCart } from '../stores/cartStore';
-import { products } from '../data/products';
+import { products, collections } from '../data/products';
 import { useWishlist } from '../stores/wishlistStore';
 
 export function Shell(){
  const count=useCart(s=>s.lines.reduce((a,b)=>a+b.quantity,0)); const wishCount=useWishlist(s=>s.slugs.length); const [menu,setMenu]=useState(false); const [search,setSearch]=useState(false); const [query,setQuery]=useState(''); const loc=useLocation(); const header=useRef<HTMLElement>(null);
  useEffect(()=>{setMenu(false);setSearch(false);window.scrollTo({top:0,behavior:'auto'});if(header.current&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches)gsap.fromTo(header.current,{y:-18,opacity:0},{y:0,opacity:1,duration:.55,ease:'power3.out'});},[loc.pathname]);
  useEffect(()=>{
-  const productMatch=loc.pathname.match(/^\/product\/([^/]+)$/);
+  const path=loc.pathname.length>1?loc.pathname.replace(/\/+$/,''):loc.pathname;
+  const productMatch=path.match(/^\/product\/([^/]+)$/);
   const product=productMatch?products.find(item=>item.slug===productMatch[1]):undefined;
+  const collectionMatch=path.match(/^\/collections\/([^/]+)$/);
+  const collection=collectionMatch?collections.find(item=>item.slug===collectionMatch[1]):undefined;
   const pageTitles:Record<string,string>={'/':'OFFCUT® — Wear outside the lines','/shop':'Shop the collection — OFFCUT','/collections':'Collections — OFFCUT','/about':'Manifesto — OFFCUT','/cart':'Your bag — OFFCUT','/wishlist':'Wishlist — OFFCUT','/checkout':'Checkout — OFFCUT'};
-  const title=product?`${product.name} — OFFCUT`:pageTitles[loc.pathname]??'OFFCUT® — Wear outside the lines';
-  const description=product?`${product.description} Shop ${product.name} at OFFCUT.`:loc.pathname==='/shop'?'Explore the OFFCUT collection of considered clothing and uncommon proportions.':'OFFCUT — contemporary clothing, unconventional silhouettes. A study in shape, texture and uncompromising form.';
+  const known=Boolean(product||collection||pageTitles[path]);
+  const title=product?`${product.name} — OFFCUT`:collection?`${collection.name} — OFFCUT`:known?pageTitles[path]??'OFFCUT® — Wear outside the lines':'Page not found — OFFCUT';
+  const description=product?`${product.description} Shop ${product.name} at OFFCUT.`:path==='/shop'?'Explore the OFFCUT collection of considered clothing and uncommon proportions.':'OFFCUT — contemporary clothing, unconventional silhouettes. A study in shape, texture and uncompromising form.';
   document.title=title;
   document.querySelector<HTMLMetaElement>('meta[name="description"]')?.setAttribute('content',description);
   document.querySelector<HTMLMetaElement>('meta[property="og:title"]')?.setAttribute('content',title);

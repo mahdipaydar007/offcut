@@ -1,7 +1,8 @@
 import { Suspense, lazy, useEffect } from 'react';
-import { BrowserRouter, Routes, Route, useLocation, Link } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { gsap } from 'gsap';
 import { Shell } from '../components/Shell';
+import { NotFound } from '../pages/NotFound';
 
 const Home = lazy(() => import('../pages/Home').then(m => ({ default: m.Home })));
 const Shop = lazy(() => import('../pages/Shop').then(m => ({ default: m.Shop })));
@@ -37,6 +38,6 @@ export default function App() {
     <Route path="cart" element={<div className="route-fade"><Cart/></div>}/>
     <Route path="wishlist" element={<div className="route-fade"><Wishlist/></div>}/>
     <Route path="checkout" element={<div className="route-fade"><Checkout/></div>}/>
-    <Route path="*" element={<div className="page-wrap empty-results"><h1>404 / <em>Lost form.</em></h1><Link to="/shop">RETURN TO SHOP</Link></div>}/>
+    <Route path="*" element={<div className="route-fade"><NotFound/></div>}/>
   </Route></Routes></Suspense></BrowserRouter>;
 }

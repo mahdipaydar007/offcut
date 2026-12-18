@@ -370,3 +370,32 @@ html,body,#root{width:100%;max-width:100%;overflow-x:clip}main,.page-wrap,.about
 @media(prefers-reduced-motion:reduce){
   .home-page .hero-title-line,.home-page .hero-photo img{will-change:auto}
 }
+
+/* OFFCUT not-found — the cut-out 404 */
+.not-found{position:relative;overflow:hidden;background:var(--paper);padding:0 5.2%;min-height:clamp(560px,72vh,760px);display:flex;align-items:center}
+.not-found-inner{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);align-items:center;gap:clamp(24px,5vw,80px);padding:clamp(64px,9vh,110px) 0}
+.not-found-content{position:relative;z-index:1;min-width:0}
+.not-found-kicker{margin:0 0 24px;color:var(--oxide)}
+.not-found-title{font-size:clamp(70px,9vw,128px);line-height:.82;letter-spacing:-.085em;font-weight:600;margin:0 0 28px}
+.not-found-title .title-line{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+.not-found-title .title-line>span{display:inline-block;will-change:transform}
+.not-found-title em{font-family:var(--serif);font-weight:400;letter-spacing:-.06em}
+.not-found-copy{font-size:14px;line-height:1.7;color:#625f58;max-width:370px;margin:0 0 34px}
+.not-found-code{display:block;width:100%;max-width:760px;height:auto;justify-self:center;overflow:visible;pointer-events:none;user-select:none}
+.not-found-path{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round}
+.not-found-path.not-found-zero{stroke:var(--oxide)}
+@media(max-width:900px){
+  .not-found-inner{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:24px}
+  .not-found-title{font-size:clamp(64px,10.5vw,96px)}
+}
+@media(max-width:700px){
+  .not-found{padding:0 5%;min-height:0}
+  .not-found-inner{grid-template-columns:1fr;gap:18px;padding:64px 0 70px}
+  .not-found-code{order:-1;justify-self:start;max-width:420px}
+  .not-found-kicker{margin-bottom:16px}
+  .not-found-title{font-size:clamp(62px,17vw,92px);margin-bottom:22px}
+  .not-found-copy{font-size:13px;margin-bottom:28px}
+}
+@media(prefers-reduced-motion:reduce){
+  .not-found-title .title-line>span{will-change:auto}
+}
