@@ -24,9 +24,6 @@ export function ProductPage() {
   useEffect(() => {
     setVariantIndex(0); setSize(''); setAdded(false); setQty(1); setNotice('');
     if (!product) return;
-    document.title = `${product.name} — OFFCUT`;
-    const description = document.querySelector('meta[name="description"]');
-    description?.setAttribute('content', `${product.description} Shop ${product.name} at OFFCUT.`);
     try {
       const previous: string[] = JSON.parse(localStorage.getItem('offcut-recently-viewed') || '[]');
       setRecentlyViewed(previous.filter(x => x !== product.slug).map(x => products.find(p => p.slug === x)).filter((p): p is (typeof products)[number] => !!p).slice(0, 4));
